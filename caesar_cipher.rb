@@ -2,27 +2,24 @@
 
 def move_letter_to(number, letter)
   #ranges minusculas 97 - 122
-  if letter.ord >= 97 and letter.ord <= 122
-    sum = letter.ord + number
-    if sum > 122
-      sum = sum - 122 + 96
-      return sum.chr
-    else
-      return sum.chr
-    end
+  # I did not know this kind of problem existed before
+  # becouse I did not go to school to take this clases.
+  # But now I know the answer!
+  # Not yet a perfect answer haha but a better idea
+  case letter.ord
+  in 97..122
+    my_position = letter.ord - 97
+    sum = my_position + number
+    new_position = (sum % 26) + 97
+    return new_position.chr
+  in 65..90
+    my_position = letter.ord - 65
+    sum = my_position + number
+    new_position = (sum % 26) + 65
+    return new_position.chr
+  else
+    return letter
   end
-  #ranges mayusculas 65 - 90
-  if letter.ord >= 65 and letter.ord <= 90
-    sum = letter.ord + number
-    if sum > 90
-      sum = sum - 90 + 64
-      return sum.chr
-    else
-      return sum.chr
-    end
-  end
-  #it is not a letter
-  return letter
 end
 
 def caesar_cipher(message, number)
@@ -35,4 +32,4 @@ def caesar_cipher(message, number)
   return message_array.join
 end
 
-caesar_cipher("What a string!", 5)
+# caesar_cipher("What a string!", 5)
