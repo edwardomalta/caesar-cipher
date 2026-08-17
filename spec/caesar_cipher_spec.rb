@@ -32,4 +32,12 @@ RSpec.describe '#move_letter_to' do
       expect(new_letter).to eq('J')
     end
   end
+
+  context "when a char is not a letter" do
+    it "returns the symbol unchanged" do
+      original_letter = '?'
+      new_letter = move_letter_to(52, original_letter)
+      expect(new_letter).to eq('?')
+    end
+  end
 end
