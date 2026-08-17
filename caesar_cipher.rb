@@ -28,8 +28,8 @@ def caesar_cipher(message, number)
   message_array.map! do |leter|
     move_letter_to(number, leter)
   end
-  puts message_array.join
+  # puts message_array.join
   return message_array.join
 end
 
-caesar_cipher("What a string!", -20935)
+caesar_cipher("What a string!", 5)

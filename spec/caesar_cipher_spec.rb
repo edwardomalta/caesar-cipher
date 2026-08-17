@@ -1,6 +1,6 @@
 require_relative "../caesar_cipher"
 
-RSpec.describe '#move_letter_to' do
+describe '#move_letter_to' do
   context 'when giving a smal positive number N' do
     it 'returns a letter N positions ahead' do
       original_letter = 'a'
@@ -38,6 +38,16 @@ RSpec.describe '#move_letter_to' do
       original_letter = '?'
       new_letter = move_letter_to(52, original_letter)
       expect(new_letter).to eq('?')
+    end
+  end
+end
+
+describe "#cesar_cipher" do
+  context "when 5 is the number of positions" do
+    it "returns 'bmfy' to 'what'" do
+      message = "what"
+      result = caesar_cipher(message, 5)
+      expect(result).to eq('bmfy')
     end
   end
 end
